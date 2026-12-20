@@ -16,7 +16,7 @@ At 1440p and 4K the game stretches its Switch-sized font, so menus and dialogue 
 
 ## Install
 
-1. Download `hd-hunter-font-v1.0.0.zip` from [Releases](https://github.com/lick-mee/mhgu-hd-hunter-font/releases).
+1. Download `hd-hunter-font-v1.1.0.zip` from [Releases](https://github.com/lick-mee/mhgu-hd-hunter-font/releases).
 2. Extract the `zz-hd-hunter-font` folder into the `mods` folder of [MHGU Recomp](https://github.com/morerokk/MHGURecomp).
 3. Double-click `install.bat` inside it, once.
 4. Start the game.
@@ -46,12 +46,13 @@ The `zz-` folder name makes the font load after the HD mods, which it needs to.
 
 ## Notes
 
+- **Kerning:** the recomp's *Fix kerning* setting evens out margins for any font but only kerns the game's own 24 px one. A small Forge plugin in this mod adds the missing pairs ("Va", "To", "ay") for the 2× font. It follows that setting: off in the recomp, off here. On emulators it does nothing.
 - **No extra video memory:** the 2× font pages are compressed (BC3) to the same size as the originals.
 - **Languages:** English text is covered. The font pages themselves are shared by all languages.
 - **Unchanged text:** text drawn into images (logos, banners) uses other fonts and isn't affected.
-- **What the zip contains:** only the font files. The game's archive isn't redistributed; the installer patches yours.
+- **What the zip contains:** the font files and the kerning plugin. The game's archive isn't redistributed; the installer patches yours.
 
-`tools/` has the scripts used to make the font (Python 3 + numpy).
+`tools/` has the scripts used to make the font (Python 3 + numpy); `plugin/` is the kerning plugin (built with Zig).
 
 ## Thanks
 

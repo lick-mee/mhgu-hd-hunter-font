@@ -8,3 +8,4 @@ upscale/upscaled/*
 *.tex
 __pycache__/
 dist/
+out/

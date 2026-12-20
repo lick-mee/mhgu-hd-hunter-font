@@ -1,9 +1,9 @@
 """Packs a release: the font pages out of a built resident.arc (still zlib-compressed, as install.ps1 splices them
-in), the glyph table, and the installer, as zz-hd-hunter-font/ in a zip.
-Usage: make_release.py <built resident.arc> <font_festa.gfd> <mod dir with install.ps1> <out zip>"""
+in), the glyph table, the kerning plugin and the installer, as zz-hd-hunter-font/ in a zip.
+Usage: make_release.py <built resident.arc> <font_festa.gfd> <mod dir with install.ps1> <plugin .nro> <out zip>"""
 import os, struct, sys, zipfile
 
-arc, gfd, mod_src, out_zip = sys.argv[1:5]
+arc, gfd, mod_src, nro, out_zip = sys.argv[1:6]
 d = open(arc, 'rb').read()
 n = struct.unpack_from('<H', d, 6)[0]
 pages = []
@@ -26,4 +26,5 @@ with zipfile.ZipFile(out_zip, 'w', zipfile.ZIP_STORED) as z:   # pages are compr
     for nm, size, fn, blob in pages:
         z.writestr(root + 'font/' + fn, blob)
     z.write(gfd, root + 'font/font_festa.gfd', zipfile.ZIP_DEFLATED)
+    z.write(nro, root + 'romfs/nativeNX/plugins/hd_hunter_font.nro', zipfile.ZIP_DEFLATED)
 print('wrote %s (%.1f MB)' % (out_zip, os.path.getsize(out_zip) / 1e6))
